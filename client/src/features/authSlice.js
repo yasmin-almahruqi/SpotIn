@@ -1,12 +1,12 @@
-import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import axios from "axios";
+import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import axios from 'axios';
 
-const URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
 // The error message sent by the server, or a general one when the server cannot be reached.
-const serverMessage = (err) => (err.response ? err.response.data.message : "Cannot reach the server.");
+const serverMessage = (err) => (err.response ? err.response.data.message : 'Cannot reach the server.');
 
-export const registerUser = createAsyncThunk("auth/registerUser", async (newUser, { rejectWithValue }) => {
+export const registerUser = createAsyncThunk('auth/registerUser', async (newUser, { rejectWithValue }) => {
   try {
     const res = await axios.post(`${URL}/register`, newUser);
     return res.data;
@@ -16,7 +16,7 @@ export const registerUser = createAsyncThunk("auth/registerUser", async (newUser
   }
 });
 
-export const loginUser = createAsyncThunk("auth/loginUser", async (data, { rejectWithValue }) => {
+export const loginUser = createAsyncThunk('auth/loginUser', async (data, { rejectWithValue }) => {
   try {
     const res = await axios.post(`${URL}/login`, data);
     return res.data;
@@ -26,7 +26,7 @@ export const loginUser = createAsyncThunk("auth/loginUser", async (data, { rejec
   }
 });
 
-export const loginAdmin = createAsyncThunk("auth/loginAdmin", async (data, { rejectWithValue }) => {
+export const loginAdmin = createAsyncThunk('auth/loginAdmin', async (data, { rejectWithValue }) => {
   try {
     const res = await axios.post(`${URL}/admin/login`, data);
     return res.data;
@@ -37,7 +37,7 @@ export const loginAdmin = createAsyncThunk("auth/loginAdmin", async (data, { rej
 });
 
 // The logged-in user is also kept in localStorage, so a page refresh does not log the user out.
-const savedUser = JSON.parse(localStorage.getItem("user"));
+const savedUser = JSON.parse(localStorage.getItem('user'));
 
 // Register and the two logins answer the same way, so they share these three functions.
 const startLoading = (state) => {
@@ -47,7 +47,7 @@ const startLoading = (state) => {
 const saveUser = (state, action) => {
   state.loading = false;
   state.user = action.payload; // { _id, name, email, role }
-  localStorage.setItem("user", JSON.stringify(action.payload));
+  localStorage.setItem('user', JSON.stringify(action.payload));
 };
 const showError = (state, action) => {
   state.loading = false;
@@ -55,7 +55,7 @@ const showError = (state, action) => {
 };
 
 const authSlice = createSlice({
-  name: "auth",
+  name: 'auth',
   initialState: {
     user: savedUser,
     loading: false,
@@ -64,7 +64,7 @@ const authSlice = createSlice({
   reducers: {
     logout: (state) => {
       state.user = null;
-      localStorage.removeItem("user");
+      localStorage.removeItem('user');
     },
     clearAuthError: (state) => {
       state.error = null;

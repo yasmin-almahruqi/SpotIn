@@ -1,9 +1,8 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { useFormik } from 'formik';
-import * as Yup from 'yup';
-import moment from 'moment';
+import { bookingSchema } from '../validations/bookingSchema.js';
 import { Container, Row, Col, Card, CardBody, Form, FormGroup, Label, Input, FormFeedback, Button, Alert, Spinner } from 'reactstrap';
 import { fetchVenues } from '../features/venueSlice.js';
 import { fetchBookings, addBooking, editBooking } from '../features/bookingSlice.js';
@@ -29,28 +28,6 @@ export default function BookingForm() {
   const editing = bookings.find((b) => b._id === bookingId); // undefined when creating
   const venue = venues.find((v) => v._id === (editing ? editing.venueId : venueId));
 
-  // Checks in the browser. The server repeats them and also checks that the time is free.
-  const schema = useMemo(
-    () =>
-      Yup.object({
-        eventType: Yup.string().oneOf(EVENT_TYPES).required(),
-        date: Yup.string()
-          .required('Please choose the event date.')
-          .test('not-past', 'The event date cannot be in the past.', (v) => !v || !moment(v).isBefore(moment(), 'day')),
-        startHour: Yup.number().required(),
-        endHour: Yup.number()
-          .required()
-          .moreThan(Yup.ref('startHour'), 'The end time must be after the start time.'),
-        guests: Yup.number()
-          .typeError('Please enter the number of guests.')
-          .integer('Please enter a whole number.')
-          .min(1, 'Please enter the number of guests.')
-          .max(venue ? venue.maxGuests : 1, `This venue allows up to ${venue ? venue.maxGuests : 0} guests.`)
-          .required('Please enter the number of guests.'),
-      }),
-    [venue]
-  );
-
   const formik = useFormik({
     enableReinitialize: true, // fill the form again when the booking arrives from the server
     initialValues: {
@@ -60,7 +37,7 @@ export default function BookingForm() {
       endHour: editing ? editing.endHour : 20,
       guests: editing ? String(editing.guests) : '',
     },
-    validationSchema: schema,
+    validationSchema: bookingSchema,
     onSubmit: (v) => {
       setMessage('');
       // The total is not sent: the server works it out from its own price, so nobody can change it.

@@ -1,12 +1,12 @@
-import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import axios from "axios";
+import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import axios from 'axios';
 
-const URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
-const serverMessage = (err) => (err.response ? err.response.data.message : "Cannot reach the server.");
+const serverMessage = (err) => (err.response ? err.response.data.message : 'Cannot reach the server.');
 
 // R: the reviews of one venue
-export const fetchReviews = createAsyncThunk("review/fetchReviews", async (venueId, { rejectWithValue }) => {
+export const fetchReviews = createAsyncThunk('review/fetchReviews', async (venueId, { rejectWithValue }) => {
   try {
     const res = await axios.get(`${URL}/reviews/${venueId}`);
     return res.data;
@@ -17,7 +17,7 @@ export const fetchReviews = createAsyncThunk("review/fetchReviews", async (venue
 });
 
 // C: add a review
-export const addReview = createAsyncThunk("review/addReview", async (newReview, { rejectWithValue }) => {
+export const addReview = createAsyncThunk('review/addReview', async (newReview, { rejectWithValue }) => {
   try {
     const res = await axios.post(`${URL}/reviews`, newReview);
     return res.data;
@@ -28,7 +28,7 @@ export const addReview = createAsyncThunk("review/addReview", async (newReview, 
 });
 
 const reviewSlice = createSlice({
-  name: "review",
+  name: 'review',
   initialState: {
     reviews: [],
     loading: false,
@@ -40,6 +40,7 @@ const reviewSlice = createSlice({
       .addCase(fetchReviews.pending, (state) => {
         state.loading = true;
         state.error = null;
+        state.reviews = []; // do not show the reviews of the previous venue while loading
       })
       .addCase(fetchReviews.fulfilled, (state, action) => {
         state.loading = false;

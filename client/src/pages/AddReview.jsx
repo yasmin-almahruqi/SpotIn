@@ -2,16 +2,11 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { useFormik } from 'formik';
-import * as Yup from 'yup';
+import { reviewSchema } from '../validations/reviewSchema.js';
 import { Container, Card, CardBody, Form, FormGroup, Label, Input, FormFeedback, Button, Alert, Spinner } from 'reactstrap';
 import { fetchVenues } from '../features/venueSlice.js';
 import { fetchBookings } from '../features/bookingSlice.js';
 import { addReview } from '../features/reviewSlice.js';
-
-const schema = Yup.object({
-  stars: Yup.number().min(1).max(5).required(),
-  text: Yup.string().trim().max(500, 'The review can have up to 500 characters.').required('Please write your review.'),
-});
 
 // A customer can review a venue only from a completed booking (opened from My Bookings).
 export default function AddReview() {
@@ -34,7 +29,7 @@ export default function AddReview() {
 
   const formik = useFormik({
     initialValues: { stars: 5, text: '', recommend: true },
-    validationSchema: schema,
+    validationSchema: reviewSchema,
     onSubmit: (v) => {
       setMessage('');
       const newReview = {

@@ -2,17 +2,11 @@ import { useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { useFormik } from 'formik';
-import * as Yup from 'yup';
+import { registerSchema } from '../validations/registerSchema.js';
 import { Card, CardBody, Form, Button, Alert } from 'reactstrap';
 import { registerUser, clearAuthError } from '../features/authSlice.js';
 import Logo from '../components/Logo.jsx';
 import TextField from '../components/TextField.jsx';
-
-const schema = Yup.object({
-  name: Yup.string().trim().required('Please enter your full name.'),
-  email: Yup.string().email('Please enter a valid email.').required('Please enter your email.'),
-  password: Yup.string().min(8, 'Password must be at least 8 characters.').required('Please enter a password.'),
-});
 
 export default function Register() {
   const dispatch = useDispatch();
@@ -25,7 +19,7 @@ export default function Register() {
 
   const formik = useFormik({
     initialValues: { name: '', email: '', password: '' },
-    validationSchema: schema,
+    validationSchema: registerSchema,
     onSubmit: (values) => {
       // The server checks the data again and refuses an email that is already registered.
       dispatch(registerUser({ ...values, name: values.name.trim() })).then((res) => {

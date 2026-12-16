@@ -29,6 +29,7 @@ copy `.env.example`, name the copy `.env` and change `VITE_API_URL`.
 | `src/pages` | one file per screen |
 | `src/components` | navbar, layouts, venue card, text field, confirm popup |
 | `src/features` | Redux slices with the async thunks: `authSlice`, `venueSlice`, `bookingSlice`, `reviewSlice` |
+| `src/validations` | Yup schemas, one file for each form |
 | `src/store.js` | the Redux store (`spotinStore`) |
 | `src/constants.js` | facilities and event types |
 | `src/utils.js` | distance in km (Haversine), hours and date formatting |

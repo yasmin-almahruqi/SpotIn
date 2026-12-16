@@ -2,16 +2,11 @@ import { useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { useFormik } from 'formik';
-import * as Yup from 'yup';
+import { loginSchema } from '../validations/loginSchema.js';
 import { Card, CardBody, Form, Button, Alert } from 'reactstrap';
 import { loginUser, clearAuthError } from '../features/authSlice.js';
 import Logo from '../components/Logo.jsx';
 import TextField from '../components/TextField.jsx';
-
-const schema = Yup.object({
-  email: Yup.string().email('Please enter a valid email.').required('Please enter your email.'),
-  password: Yup.string().required('Please enter your password.'),
-});
 
 export default function Login() {
   const dispatch = useDispatch();
@@ -25,7 +20,7 @@ export default function Login() {
 
   const formik = useFormik({
     initialValues: { email: '', password: '' },
-    validationSchema: schema,
+    validationSchema: loginSchema,
     onSubmit: (values) => {
       // The server checks the email and password. If they are wrong, the error shows above the form.
       dispatch(loginUser(values)).then((res) => {

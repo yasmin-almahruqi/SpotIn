@@ -1,12 +1,12 @@
-import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import axios from "axios";
+import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import axios from 'axios';
 
-const URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
-const serverMessage = (err) => (err.response ? err.response.data.message : "Cannot reach the server.");
+const serverMessage = (err) => (err.response ? err.response.data.message : 'Cannot reach the server.');
 
 // R: all venues (each one comes with avgRating and reviewCount, worked out by the server)
-export const fetchVenues = createAsyncThunk("venue/fetchVenues", async (_, { rejectWithValue }) => {
+export const fetchVenues = createAsyncThunk('venue/fetchVenues', async (_, { rejectWithValue }) => {
   try {
     const res = await axios.get(`${URL}/venues`);
     return res.data;
@@ -17,7 +17,7 @@ export const fetchVenues = createAsyncThunk("venue/fetchVenues", async (_, { rej
 });
 
 // C: add a venue (admin)
-export const addVenue = createAsyncThunk("venue/addVenue", async (newVenue, { rejectWithValue }) => {
+export const addVenue = createAsyncThunk('venue/addVenue', async (newVenue, { rejectWithValue }) => {
   try {
     const res = await axios.post(`${URL}/venues`, newVenue);
     return res.data;
@@ -28,7 +28,7 @@ export const addVenue = createAsyncThunk("venue/addVenue", async (newVenue, { re
 });
 
 // U: edit a venue (admin). The id goes in the address and the new data in the body.
-export const editVenue = createAsyncThunk("venue/editVenue", async ({ id, data }, { rejectWithValue }) => {
+export const editVenue = createAsyncThunk('venue/editVenue', async ({ id, data }, { rejectWithValue }) => {
   try {
     const res = await axios.put(`${URL}/venues/${id}`, data);
     return res.data;
@@ -39,7 +39,7 @@ export const editVenue = createAsyncThunk("venue/editVenue", async ({ id, data }
 });
 
 // D: delete a venue (admin)
-export const removeVenue = createAsyncThunk("venue/removeVenue", async (id, { rejectWithValue }) => {
+export const removeVenue = createAsyncThunk('venue/removeVenue', async (id, { rejectWithValue }) => {
   try {
     const res = await axios.delete(`${URL}/venues/${id}`);
     return res.data;
@@ -51,7 +51,7 @@ export const removeVenue = createAsyncThunk("venue/removeVenue", async (id, { re
 
 // Add, edit and delete have no addCase: after they finish, the page loads the list again with fetchVenues.
 const venueSlice = createSlice({
-  name: "venue",
+  name: 'venue',
   initialState: {
     venues: [],
     loading: false,

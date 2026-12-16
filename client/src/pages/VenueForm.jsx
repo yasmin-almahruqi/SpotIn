@@ -2,24 +2,11 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { useFormik } from 'formik';
-import * as Yup from 'yup';
+import { venueSchema } from '../validations/venueSchema.js';
 import { Container, Card, CardBody, Form, FormGroup, Label, Input, Row, Col, Button, Alert } from 'reactstrap';
-import { FaMapMarkerAlt } from 'react-icons/fa';
 import { fetchVenues, addVenue, editVenue } from '../features/venueSlice.js';
 import { FACILITIES } from '../constants.js';
 import TextField from '../components/TextField.jsx';
-
-// Checks in the browser. The server checks the same rules again before saving.
-const schema = Yup.object({
-  name: Yup.string().trim().required('Please enter the venue name.'),
-  area: Yup.string().trim().required('Please enter the area.'),
-  address: Yup.string().trim().required('Please enter the address.'),
-  description: Yup.string(),
-  pricePerHour: Yup.number().typeError('Please enter the price.').moreThan(0, 'The price per hour must be more than 0.').required('Please enter the price.'),
-  maxGuests: Yup.number().typeError('Please enter the maximum guests.').integer('Maximum guests must be a whole number.').min(1, 'Maximum guests must be more than 0.').required('Please enter the maximum guests.'),
-  lat: Yup.number().typeError('Please enter the latitude.').min(-90, 'Latitude must be between -90 and 90.').max(90, 'Latitude must be between -90 and 90.').required('Please enter the latitude.'),
-  lng: Yup.number().typeError('Please enter the longitude.').min(-180, 'Longitude must be between -180 and 180.').max(180, 'Longitude must be between -180 and 180.').required('Please enter the longitude.'),
-});
 
 // One form for two jobs: add a venue (/admin/venues/new) and edit a venue (/admin/venues/:id/edit).
 export default function VenueForm() {
@@ -49,7 +36,7 @@ export default function VenueForm() {
       facilities: editing ? editing.facilities : [],
       available: editing ? editing.available : true,
     },
-    validationSchema: schema,
+    validationSchema: venueSchema,
     onSubmit: (v) => {
       setMessage('');
       const data = {
@@ -71,21 +58,6 @@ export default function VenueForm() {
       });
     },
   });
-
-  // Location-Based Service: fill the latitude and longitude with the current position.
-  const handleGetLocation = () => {
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          formik.setFieldValue('lat', String(pos.coords.latitude));
-          formik.setFieldValue('lng', String(pos.coords.longitude));
-        },
-        () => setMessage('Could not get your location. Please allow location access or type the numbers.')
-      );
-    } else {
-      setMessage('This browser does not support location.');
-    }
-  };
 
   const toggleFacility = (f) => {
     const list = formik.values.facilities;
@@ -117,9 +89,6 @@ export default function VenueForm() {
               <Col md="6"><TextField formik={formik} name="lat" label="Latitude" type="number" step="any" placeholder="e.g. 23.5880" /></Col>
               <Col md="6"><TextField formik={formik} name="lng" label="Longitude" type="number" step="any" placeholder="e.g. 58.3829" /></Col>
             </Row>
-            <Button type="button" color="secondary" outline className="mb-3" onClick={handleGetLocation}>
-              <FaMapMarkerAlt /> Use my current location
-            </Button>
             <FormGroup tag="fieldset">
               <legend className="fs-6">Facilities</legend>
               <div className="d-flex gap-4 flex-wrap">
