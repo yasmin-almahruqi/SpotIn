@@ -1,0 +1,53 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import { Container, Table, Button } from 'reactstrap';
+import { FaPlus, FaEdit, FaTrash } from 'react-icons/fa';
+import { deleteVenue } from '../store/slices.js';
+import ConfirmModal from '../components/ConfirmModal.jsx';
+
+export default function AdminDashboard() {
+  const venues = useSelector((s) => s.venues.list);
+  const dispatch = useDispatch();
+  const [deleteId, setDeleteId] = useState(null);
+
+  const confirmDelete = () => {
+    dispatch(deleteVenue(deleteId));
+    setDeleteId(null);
+  };
+
+  return (
+    <Container className="py-4">
+      <div className="d-flex justify-content-between align-items-center mb-3">
+        <h1 className="mb-0">Manage Venues</h1>
+        <Link to="/admin/venues/new" className="btn btn-primary"><FaPlus /> Add New Venue</Link>
+      </div>
+
+      <Table bordered hover responsive className="bg-white align-middle">
+        <thead className="table-light">
+          <tr><th>Venue</th><th>Location</th><th>Price / hour</th><th>Max guests</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          {venues.map((v) => (
+            <tr key={v.id}>
+              <td className="fw-semibold">{v.name}</td>
+              <td>{v.address}</td>
+              <td>OMR {v.pricePerHour}</td>
+              <td>{v.maxGuests}</td>
+              <td>
+                <div className="d-flex gap-2">
+                  <Link to={`/admin/venues/${v.id}/edit`} className="btn btn-outline-primary btn-sm"><FaEdit /> Edit</Link>
+                  <Button color="danger" size="sm" onClick={() => setDeleteId(v.id)}><FaTrash /> Delete</Button>
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </Table>
+
+      {deleteId && (
+        <ConfirmModal title="Delete this venue?" yesLabel="Yes, delete" onYes={confirmDelete} onNo={() => setDeleteId(null)} />
+      )}
+    </Container>
+  );
+}
