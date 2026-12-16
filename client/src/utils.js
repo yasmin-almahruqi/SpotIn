@@ -16,7 +16,9 @@ export function distanceKm(lat1, lon1, lat2, lon2) {
 export const HOURS = Array.from({ length: 16 }, (_, i) => i + 8);
 
 export const fmtHour = (h) => moment({ hour: h }).format('hh:00 A');
-export const fmtDate = (iso) => moment(iso).format('DD MMM YYYY');
+// The server saves dates at midnight UTC, so they are read as UTC to keep the same day.
+export const fmtDate = (iso) => moment.utc(iso).format('DD MMM YYYY');
+export const toDay = (iso) => moment.utc(iso).format('YYYY-MM-DD');
 export const todayIso = () => moment().format('YYYY-MM-DD');
 
 // Average star rating of one venue (null when it has no reviews).

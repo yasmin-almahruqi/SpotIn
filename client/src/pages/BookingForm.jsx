@@ -1,26 +1,35 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import moment from 'moment';
-import { Container, Row, Col, Card, CardBody, Form, FormGroup, Label, Input, FormFeedback, Button } from 'reactstrap';
-import { addBooking, updateBooking } from '../store/slices.js';
-import { EVENT_TYPES } from '../data/mockData.js';
-import { HOURS, fmtHour, todayIso } from '../utils.js';
+import { Container, Row, Col, Card, CardBody, Form, FormGroup, Label, Input, FormFeedback, Button, Alert, Spinner } from 'reactstrap';
+import { fetchVenues } from '../features/venueSlice.js';
+import { fetchBookings, addBooking, editBooking } from '../features/bookingSlice.js';
+import { EVENT_TYPES } from '../constants.js';
+import { HOURS, fmtHour, todayIso, toDay } from '../utils.js';
 
 // One form for two jobs: new booking (/book/:venueId) and edit booking (/bookings/:bookingId/edit).
 export default function BookingForm() {
   const { venueId, bookingId } = useParams();
-  const venues = useSelector((s) => s.venues.list);
-  const bookings = useSelector((s) => s.bookings.list);
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const user = useSelector((s) => s.auth.user);
+  const venues = useSelector((s) => s.venue.venues);
+  const bookings = useSelector((s) => s.booking.bookings);
+  const loading = useSelector((s) => s.venue.loading);
+  const [message, setMessage] = useState('');
 
-  const editing = bookings.find((b) => b.id === Number(bookingId)); // undefined when creating
-  const venue = venues.find((v) => v.id === Number(editing ? editing.venueId : venueId));
+  useEffect(() => {
+    dispatch(fetchVenues());
+    if (bookingId) dispatch(fetchBookings(user._id));
+  }, [dispatch, bookingId, user._id]);
 
-  // Temporary checks in the browser. The server will repeat them (conflict, capacity, price).
+  const editing = bookings.find((b) => b._id === bookingId); // undefined when creating
+  const venue = venues.find((v) => v._id === (editing ? editing.venueId : venueId));
+
+  // Checks in the browser. The server repeats them and also checks that the time is free.
   const schema = useMemo(
     () =>
       Yup.object({
@@ -43,27 +52,32 @@ export default function BookingForm() {
   );
 
   const formik = useFormik({
+    enableReinitialize: true, // fill the form again when the booking arrives from the server
     initialValues: {
       eventType: editing ? editing.eventType : EVENT_TYPES[0],
-      date: editing ? editing.date : '',
+      date: editing ? toDay(editing.date) : '',
       startHour: editing ? editing.startHour : 16,
       endHour: editing ? editing.endHour : 20,
       guests: editing ? String(editing.guests) : '',
     },
     validationSchema: schema,
     onSubmit: (v) => {
-      const hours = Number(v.endHour) - Number(v.startHour);
+      setMessage('');
+      // The total is not sent: the server works it out from its own price, so nobody can change it.
       const data = {
         eventType: v.eventType,
         date: v.date,
         startHour: Number(v.startHour),
         endHour: Number(v.endHour),
         guests: Number(v.guests),
-        total: hours * venue.pricePerHour,
       };
-      if (editing) dispatch(updateBooking({ id: editing.id, ...data }));
-      else dispatch(addBooking({ venueId: venue.id, ...data }));
-      navigate('/my-bookings');
+      const action = editing
+        ? editBooking({ id: editing._id, data })
+        : addBooking({ ...data, venueId: venue._id, userId: user._id });
+      dispatch(action).then((res) => {
+        if (res.error) setMessage(res.payload); // for example: the venue is already booked at that time
+        else navigate('/my-bookings');
+      });
     },
   });
 
@@ -71,19 +85,25 @@ export default function BookingForm() {
     return (
       <Container className="py-4">
         <Link to="/">← Back to venues</Link>
-        <h1 className="mt-3">Venue not found</h1>
+        {loading ? (
+          <div className="text-center mt-4"><Spinner color="primary" /></div>
+        ) : (
+          <h1 className="mt-3">Venue not found</h1>
+        )}
       </Container>
     );
   }
 
+  // The price summary here is only a preview. The saved total comes from the server.
   const hours = Number(formik.values.endHour) - Number(formik.values.startHour);
   const total = hours > 0 ? hours * venue.pricePerHour : 0;
   const bad = (name) => formik.touched[name] && Boolean(formik.errors[name]);
 
   return (
     <Container className="py-4">
-      <Link to={`/venues/${venue.id}`} className="small fw-semibold">← Back to venue details</Link>
+      <Link to={`/venues/${venue._id}`} className="small fw-semibold">← Back to venue details</Link>
       <h1 className="my-3">{editing ? 'Edit Booking' : 'Book a Venue'}</h1>
+      {message && <Alert color="danger">{message}</Alert>}
 
       <Form onSubmit={formik.handleSubmit} noValidate>
         <Row className="g-4">
@@ -147,7 +167,7 @@ export default function BookingForm() {
                 </div>
                 <p className="small text-muted mb-0">Payment is made directly at the venue.</p>
                 <Button color="primary" type="submit">{editing ? 'Save Changes' : 'Confirm Booking'}</Button>
-                <Link to={editing ? '/my-bookings' : `/venues/${venue.id}`} className="btn btn-light">Back</Link>
+                <Link to={editing ? '/my-bookings' : `/venues/${venue._id}`} className="btn btn-light">Back</Link>
               </CardBody>
             </Card>
           </Col>
