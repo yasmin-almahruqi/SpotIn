@@ -52,4 +52,3 @@ When the server refuses a request, the thunk returns the server's message with `
   out with the Haversine formula, and the closest venues come first. If location is blocked, the page asks the user
   to allow it (no fixed coordinates are used).
 - **Venue details**: the venue location is shown on an embedded Google map.
-- **Admin venue form**: "Use my current location" fills the latitude and longitude.
