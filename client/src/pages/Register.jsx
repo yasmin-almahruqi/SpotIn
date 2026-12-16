@@ -1,9 +1,10 @@
+import { useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
-import { Card, CardBody, Form, Button } from 'reactstrap';
-import { login } from '../store/slices.js';
+import { Card, CardBody, Form, Button, Alert } from 'reactstrap';
+import { registerUser, clearAuthError } from '../features/authSlice.js';
 import Logo from '../components/Logo.jsx';
 import TextField from '../components/TextField.jsx';
 
@@ -16,14 +17,20 @@ const schema = Yup.object({
 export default function Register() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const { loading, error } = useSelector((s) => s.auth);
+
+  useEffect(() => {
+    dispatch(clearAuthError());
+  }, [dispatch]);
 
   const formik = useFormik({
     initialValues: { name: '', email: '', password: '' },
     validationSchema: schema,
     onSubmit: (values) => {
-      // Temporary: the backend will check the data and create the account later.
-      dispatch(login({ name: values.name.trim(), role: 'customer' }));
-      navigate('/');
+      // The server checks the data again and refuses an email that is already registered.
+      dispatch(registerUser({ ...values, name: values.name.trim() })).then((res) => {
+        if (!res.error) navigate('/');
+      });
     },
   });
 
@@ -34,11 +41,14 @@ export default function Register() {
       <p className="text-muted">Register to start booking venues</p>
       <Card className="auth-box w-100">
         <CardBody>
+          {error && <Alert color="danger">{error}</Alert>}
           <Form onSubmit={formik.handleSubmit} noValidate>
             <TextField formik={formik} name="name" label="Full name" placeholder="e.g. Ahmed Al-Balushi" />
             <TextField formik={formik} name="email" label="Email" type="email" placeholder="you@example.com" />
             <TextField formik={formik} name="password" label="Password" type="password" placeholder="At least 8 characters" />
-            <Button color="primary" type="submit" className="w-100">Create Account</Button>
+            <Button color="primary" type="submit" className="w-100" disabled={loading}>
+              {loading ? 'Creating account...' : 'Create Account'}
+            </Button>
             <div className="text-center small mt-3">
               Already have an account? <Link to="/login"><b>Login</b></Link>
             </div>

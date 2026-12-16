@@ -2,7 +2,7 @@ import { Navigate, Outlet, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { Navbar, Container, Button } from 'reactstrap';
 import { FaSignOutAlt } from 'react-icons/fa';
-import { logout } from '../store/slices.js';
+import { logout } from '../features/authSlice.js';
 import Logo from './Logo.jsx';
 
 // Wraps every admin page: only an admin can open them.

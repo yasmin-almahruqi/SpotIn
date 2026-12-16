@@ -3,7 +3,7 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { Navbar as RsNavbar, Nav, NavItem, Form, Input, Container } from 'reactstrap';
 import { FaHome, FaMapMarkerAlt, FaCalendarCheck, FaInfoCircle, FaSignOutAlt, FaSearch } from 'react-icons/fa';
-import { logout } from '../store/slices.js';
+import { logout } from '../features/authSlice.js';
 import Logo from './Logo.jsx';
 
 // Customer navigation bar with a search box.
