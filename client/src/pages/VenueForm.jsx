@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
@@ -28,12 +29,45 @@ export default function VenueForm() {
       name: editing ? editing.name : '',
       area: editing ? editing.area : '',
       address: editing ? editing.address : '',
+=======
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import { useFormik } from 'formik';
+import * as Yup from 'yup';
+import { Container, Card, CardBody, Form, FormGroup, Label, Input, Row, Col, Button } from 'reactstrap';
+import { addVenue, updateVenue } from '../store/slices.js';
+import { FACILITIES } from '../data/mockData.js';
+import TextField from '../components/TextField.jsx';
+
+// Temporary checks in the browser. The server will repeat them before saving.
+const schema = Yup.object({
+  name: Yup.string().trim().required('Please enter the venue name.'),
+  description: Yup.string(),
+  pricePerHour: Yup.number().typeError('Please enter the price.').moreThan(0, 'The price per hour must be more than 0.').required('Please enter the price.'),
+  maxGuests: Yup.number().typeError('Please enter the maximum guests.').integer('Maximum guests must be a whole number.').min(1, 'Maximum guests must be more than 0.').required('Please enter the maximum guests.'),
+  lat: Yup.number().typeError('Please enter the latitude.').min(-90, 'Latitude must be between -90 and 90.').max(90, 'Latitude must be between -90 and 90.').required('Please enter the latitude.'),
+  lng: Yup.number().typeError('Please enter the longitude.').min(-180, 'Longitude must be between -180 and 180.').max(180, 'Longitude must be between -180 and 180.').required('Please enter the longitude.'),
+});
+
+// One form for two jobs: add a venue (/admin/venues/new) and edit a venue (/admin/venues/:id/edit).
+export default function VenueForm() {
+  const { id } = useParams();
+  const venues = useSelector((s) => s.venues.list);
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const editing = venues.find((v) => v.id === Number(id)); // undefined when adding
+
+  const formik = useFormik({
+    initialValues: {
+      name: editing ? editing.name : '',
+>>>>>>> Stashed changes
       description: editing ? editing.description : '',
       pricePerHour: editing ? String(editing.pricePerHour) : '',
       maxGuests: editing ? String(editing.maxGuests) : '',
       lat: editing ? String(editing.lat) : '',
       lng: editing ? String(editing.lng) : '',
       facilities: editing ? editing.facilities : [],
+<<<<<<< Updated upstream
       available: editing ? editing.available : true,
     },
     validationSchema: venueSchema,
@@ -43,12 +77,20 @@ export default function VenueForm() {
         name: v.name.trim(),
         area: v.area.trim(),
         address: v.address.trim(),
+=======
+    },
+    validationSchema: schema,
+    onSubmit: (v) => {
+      const data = {
+        name: v.name.trim(),
+>>>>>>> Stashed changes
         description: v.description.trim(),
         pricePerHour: Number(v.pricePerHour),
         maxGuests: Number(v.maxGuests),
         lat: Number(v.lat),
         lng: Number(v.lng),
         facilities: v.facilities,
+<<<<<<< Updated upstream
         available: v.available,
       };
       const action = editing ? editVenue({ id: editing._id, data }) : addVenue(data);
@@ -56,6 +98,12 @@ export default function VenueForm() {
         if (res.error) setMessage(res.payload); // the server refused the data
         else navigate('/admin');
       });
+=======
+      };
+      if (editing) dispatch(updateVenue({ id: editing.id, ...data }));
+      else dispatch(addVenue(data));
+      navigate('/admin');
+>>>>>>> Stashed changes
     },
   });
 
@@ -70,6 +118,7 @@ export default function VenueForm() {
       <h1 className="my-3">{editing ? 'Edit Venue' : 'Add Venue'}</h1>
       <Card>
         <CardBody>
+<<<<<<< Updated upstream
           {message && <Alert color="danger">{message}</Alert>}
           <Form onSubmit={formik.handleSubmit} noValidate>
             <TextField formik={formik} name="name" label="Venue name" placeholder="e.g. Al Bustan Grand Hall" />
@@ -77,6 +126,10 @@ export default function VenueForm() {
               <Col md="6"><TextField formik={formik} name="area" label="Area" placeholder="e.g. Qurum" /></Col>
               <Col md="6"><TextField formik={formik} name="address" label="Address" placeholder="e.g. Qurum, Muscat" /></Col>
             </Row>
+=======
+          <Form onSubmit={formik.handleSubmit} noValidate>
+            <TextField formik={formik} name="name" label="Venue name" placeholder="e.g. Al Bustan Grand Hall" />
+>>>>>>> Stashed changes
             <FormGroup>
               <Label for="description">Description</Label>
               <Input id="description" type="textarea" rows="4" placeholder="Describe the venue, its features and ideal events..." {...formik.getFieldProps('description')} />
@@ -100,10 +153,13 @@ export default function VenueForm() {
                 ))}
               </div>
             </FormGroup>
+<<<<<<< Updated upstream
             <FormGroup check className="mb-3">
               <Input id="available" type="checkbox" checked={formik.values.available} onChange={() => formik.setFieldValue('available', !formik.values.available)} />
               <Label check for="available">Available for booking</Label>
             </FormGroup>
+=======
+>>>>>>> Stashed changes
             <div className="d-flex gap-2">
               <Button color="primary" type="submit">Save Venue</Button>
               <Link to="/admin" className="btn btn-light">Cancel</Link>
