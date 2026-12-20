@@ -8,6 +8,7 @@ body { background: #f8fafc; }
 .photo { background: #e5f0ff; height: 150px; }
 .photo.big { height: 300px; border-radius: 14px; }
 img.photo { width: 100%; object-fit: cover; display: block; }
+.thumb { width: 90px; height: 64px; object-fit: cover; border-radius: 8px; }
 .stars { color: #f59e0b; letter-spacing: 1px; }
 .page-box { min-height: calc(100vh - 80px); }
 .auth-box { max-width: 420px; }

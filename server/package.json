@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "nodemon index.js",
     "start": "node index.js",
-    "seed": "node seed.js"
+    "seed": "node seed.js",
+    "photos": "node addPhotos.js"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",

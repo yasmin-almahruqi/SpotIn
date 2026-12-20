@@ -75,9 +75,12 @@ export default function Nearby() {
       {sorted.map((v) => (
         <Card key={v._id}>
           <CardBody className="d-flex justify-content-between align-items-center">
-            <div>
-              <div className="fw-semibold fs-5">{v.name}</div>
-              <div className="small text-muted">{v.area} · {v.maxGuests} guests · OMR {v.pricePerHour} / hour</div>
+            <div className="d-flex align-items-center gap-3">
+              {v.image && <img className="thumb" src={v.image} alt={v.name} />}
+              <div>
+                <div className="fw-semibold fs-5">{v.name}</div>
+                <div className="small text-muted">{v.area} · {v.maxGuests} guests · OMR {v.pricePerHour} / hour</div>
+              </div>
             </div>
             <div className="d-flex align-items-center gap-3">
               <span className="text-primary fw-semibold">{v.km.toFixed(1)} km away</span>

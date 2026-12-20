@@ -46,6 +46,8 @@ export default function VenueDetails() {
       <Link to="/" className="small fw-semibold">← Back to venues</Link>
       <Row className="g-4 mt-1">
         <Col md="7" className="d-flex flex-column gap-4">
+          {/* Photo of the venue (only when it has one) */}
+          {venue.image && <img className="photo big" src={venue.image} alt={venue.name} />}
           {/* Location of the venue on Google Maps */}
           <iframe
             title="Venue location"
