@@ -1,6 +1,5 @@
 import { Container, Row, Col, Card, CardBody } from 'reactstrap';
 
-// Keep this page the same as the "AI Usage" and "References" sections of the Project Report.
 const developers = [
   { name: 'Yasmin Al Mahruqi', role: 'Frontend and Redux', modules: 'React screens, Redux store and API calls, Location-Based Service, tests' },
   { name: 'Fatma Al-Maini', role: 'Backend and Database', modules: 'Express API, MongoDB, server-side validation, Docker' },
@@ -8,7 +7,7 @@ const developers = [
 
 const references = [
   'React, React Router, Redux Toolkit, Reactstrap, Formik, Yup, Axios, Express, Mongoose and MongoDB documentation',
-  'CSSE4103 class examples (Hotel, Gym and Rent mock final projects)',
+  'CSSE4103 class example',
   'Google Maps link for the venue location',
   'Figma (UI/UX prototype)',
 ];
