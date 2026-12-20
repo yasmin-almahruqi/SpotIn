@@ -91,6 +91,7 @@ export default function VenueDetails() {
               <div className="small fw-semibold">Facilities</div>
               <div className="d-flex gap-2 flex-wrap mb-2">
                 {venue.facilities.map((f) => <Badge color="primary" pill key={f}>{f}</Badge>)}
+                {venue.decoration && <Badge color="primary" pill>Decoration</Badge>}
               </div>
               <Link to={`/book/${venue._id}`} className="btn btn-primary">Book Now</Link>
             </CardBody>
@@ -99,4 +100,4 @@ export default function VenueDetails() {
       </Row>
     </Container>
   );
-}
+}

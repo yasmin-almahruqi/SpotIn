@@ -71,7 +71,6 @@ const checkVenue = (v) => {
 // Checks a booking and the venue rules: date, opening hours, capacity and time conflict.
 // ignoreId is the booking being edited, so it is not compared with itself.
 const checkBooking = async (b, venue, ignoreId) => {
-    if (!venue.available) return "This venue is not available for booking.";
     if (!EVENT_TYPES.includes(b.eventType)) return "Please choose an event type.";
     if (!/^\d{4}-\d{2}-\d{2}$/.test(b.date) || isNaN(new Date(b.date))) return "Please choose the event date.";
     if (b.date < todayInOman()) return "The event date cannot be in the past.";

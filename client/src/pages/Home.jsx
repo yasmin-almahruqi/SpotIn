@@ -15,9 +15,6 @@ export default function Home() {
     dispatch(fetchVenues());
   }, [dispatch]);
 
-  // Customers see only the venues that the admin marked as available.
-  const available = venues.filter((v) => v.available);
-
   return (
     <Container className="py-4">
       <h1>Find the perfect venue for your event</h1>
@@ -26,7 +23,7 @@ export default function Home() {
       {loading && <div className="text-center"><Spinner color="primary" /></div>}
       {error && <Alert color="danger">{error}</Alert>}
       <Row className="g-4">
-        {available.map((v) => (
+        {venues.map((v) => (
           <Col md="4" key={v._id}><VenueCard venue={v} /></Col>
         ))}
       </Row>

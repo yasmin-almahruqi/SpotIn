@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 
 // Text: name, area, address, description | Number: pricePerHour, maxGuests, lat, lng
-// Boolean: available | Date: createdAt, updatedAt (added by timestamps)
+// Boolean: decoration | Date: createdAt, updatedAt (added by timestamps)
 const venueSchema = new mongoose.Schema(
     {
         name: { type: String, required: true },
@@ -13,7 +13,7 @@ const venueSchema = new mongoose.Schema(
         lat: { type: Number, required: true },
         lng: { type: Number, required: true },
         facilities: { type: [String], default: [] },
-        available: { type: Boolean, default: true },
+        decoration: { type: Boolean, default: false },
         image: { type: String, default: "" }
     },
     { timestamps: true }
