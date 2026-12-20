@@ -25,7 +25,7 @@ Sample accounts after `npm run seed` (the password is `SEED_PASSWORD` from `.env
 
 | Collection | Documents | Text | Number | Boolean | Date |
 |---|---|---|---|---|---|
-| venues | 6 | name, area, address, description | pricePerHour, maxGuests, lat, lng | available | createdAt |
+| venues | 6 | name, area, address, description | pricePerHour, maxGuests, lat, lng | decoration | createdAt |
 | bookings | 10 | eventType | startHour, endHour, guests, total | cancelled | date, createdAt |
 | reviews | 6 | name, text | stars | recommend | createdAt |
 
@@ -54,7 +54,7 @@ When the data is wrong the server answers with status 400 and `{ message }`, and
 ## Server-side validation and business logic (in `index.js`)
 
 - **Total price** = hours x price per hour. It is worked out on the server; a price sent by the browser is ignored.
-- **Booking checks**: the venue is available, the date is not in the past, the time is between 8 AM and 11 PM,
+- **Booking checks**: the date is not in the past, the time is between 8 AM and 11 PM,
   the end is after the start, the guests are not more than the venue allows, and the time does not overlap
   another booking of the same venue on the same day.
 - **Booking status**: Cancelled, Completed (the day is over) or Upcoming. Only upcoming bookings can be edited or cancelled.
