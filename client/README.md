@@ -51,4 +51,4 @@ When the server refuses a request, the thunk returns the server's message with `
 - **Nearby** page: `navigator.geolocation` gives the real position of the user, the distance to every venue is worked
   out with the Haversine formula, and the closest venues come first. If location is blocked, the page asks the user
   to allow it (no fixed coordinates are used).
-- **Venue details**: the venue location is shown on an embedded Google map.
+- **Venue details**: a View on Google Maps link opens the venue location.

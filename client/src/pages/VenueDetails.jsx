@@ -48,12 +48,6 @@ export default function VenueDetails() {
         <Col md="7" className="d-flex flex-column gap-4">
           {/* Photo of the venue (only when it has one) */}
           {venue.image && <img className="photo big" src={venue.image} alt={venue.name} />}
-          {/* Location of the venue on Google Maps */}
-          <iframe
-            title="Venue location"
-            className="map"
-            src={`https://maps.google.com/maps?q=${venue.lat},${venue.lng}&output=embed`}
-          />
           <Card>
             <CardBody>
               <h2 className="h5">Ratings &amp; Reviews</h2>
@@ -84,7 +78,9 @@ export default function VenueDetails() {
           <Card>
             <CardBody className="d-flex flex-column gap-2">
               <h1 className="h3">{venue.name}</h1>
-              <div className="small text-muted">{venue.address}</div>
+              <div className="small text-muted">
+                {venue.address} · <a href={`https://www.google.com/maps?q=${venue.lat},${venue.lng}`} target="_blank" rel="noreferrer">View on Google Maps</a>
+              </div>
               <div className="fs-3 fw-bold text-primary">OMR {venue.pricePerHour} / hour</div>
               <div><b>Maximum guests:</b> {venue.maxGuests}</div>
               <p className="small text-muted mb-1">{venue.description}</p>

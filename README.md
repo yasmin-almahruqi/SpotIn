@@ -33,7 +33,7 @@ The API runs on Render's free plan. After 15 minutes without visits it sleeps, s
 ## Main features
 
 - Register, log in, admin log in (passwords saved as bcrypt hashes)
-- Venues: list, search from the navbar, details with an embedded Google map
+- Venues: list, search from the navbar, details with a Google Maps link
 - **Nearby (Location-Based Service):** the browser gives the real position of the user and the venues are sorted from the closest
 - Bookings: book, edit, cancel; the server checks the date, opening hours, capacity and time conflicts, and works out the total price
 - Reviews: one review for each completed booking; the server works out the average rating

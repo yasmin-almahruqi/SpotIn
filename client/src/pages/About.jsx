@@ -9,7 +9,7 @@ const developers = [
 const references = [
   'React, React Router, Redux Toolkit, Reactstrap, Formik, Yup, Axios, Express, Mongoose and MongoDB documentation',
   'CSSE4103 class examples (Hotel, Gym and Rent mock final projects)',
-  'Google Maps embed for the venue location',
+  'Google Maps link for the venue location',
   'Figma (UI/UX prototype)',
 ];
 
