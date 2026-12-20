@@ -37,7 +37,7 @@ export default function Register() {
         <CardBody>
           {error && <Alert color="danger">{error}</Alert>}
           <Form onSubmit={formik.handleSubmit} noValidate>
-            <TextField formik={formik} name="name" label="Full name" placeholder="e.g. Ahmed Al-Balushi" />
+            <TextField formik={formik} name="name" label="Full name" placeholder="Enter your first and last name" />
             <TextField formik={formik} name="email" label="Email" type="email" placeholder="you@example.com" />
             <TextField formik={formik} name="password" label="Password" type="password" placeholder="At least 8 characters" />
             <Button color="primary" type="submit" className="w-100" disabled={loading}>
