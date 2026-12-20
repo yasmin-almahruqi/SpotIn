@@ -14,7 +14,7 @@ const references = [
 ];
 
 const aiTools = [
-  'Claude (Anthropic): prototype design, use-case drafting, a first version of the React screens, and help changing the Redux store to asynchronous API calls. Each member lists their own use in the Project Report.',
+  'Claude (Anthropic): prototype design, use-case drafting, a first version of the React screens, and help changing the Redux store to asynchronous API calls.',
 ];
 
 export default function About() {
