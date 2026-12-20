@@ -13,7 +13,8 @@ const venueSchema = new mongoose.Schema(
         lat: { type: Number, required: true },
         lng: { type: Number, required: true },
         facilities: { type: [String], default: [] },
-        available: { type: Boolean, default: true }
+        available: { type: Boolean, default: true },
+        image: { type: String, default: "" }
     },
     { timestamps: true }
 );
