@@ -34,7 +34,7 @@ export default function VenueForm() {
       lat: editing ? String(editing.lat) : '',
       lng: editing ? String(editing.lng) : '',
       facilities: editing ? editing.facilities : [],
-      available: editing ? editing.available : true,
+      decoration: editing ? editing.decoration : false,
       image: editing ? editing.image || '' : '',
     },
     validationSchema: venueSchema,
@@ -50,7 +50,7 @@ export default function VenueForm() {
         lat: Number(v.lat),
         lng: Number(v.lng),
         facilities: v.facilities,
-        available: v.available,
+        decoration: v.decoration,
         image: v.image.trim(),
       };
       const action = editing ? editVenue({ id: editing._id, data }) : addVenue(data);
@@ -103,8 +103,8 @@ export default function VenueForm() {
               </div>
             </FormGroup>
             <FormGroup check className="mb-3">
-              <Input id="available" type="checkbox" checked={formik.values.available} onChange={() => formik.setFieldValue('available', !formik.values.available)} />
-              <Label check for="available">Available for booking</Label>
+              <Input id="decoration" type="checkbox" checked={formik.values.decoration} onChange={() => formik.setFieldValue('decoration', !formik.values.decoration)} />
+              <Label check for="decoration">Decoration service included</Label>
             </FormGroup>
             <TextField formik={formik} name="image" label="Photo link" placeholder="https://images.unsplash.com/..." />
             <div className="d-flex gap-2">

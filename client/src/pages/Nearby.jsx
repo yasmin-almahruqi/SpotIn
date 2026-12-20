@@ -40,7 +40,6 @@ export default function Nearby() {
     lat === undefined
       ? []
       : venues
-          .filter((v) => v.available)
           .map((v) => ({ ...v, km: distanceKm(lat, lng, v.lat, v.lng) }))
           .sort((a, b) => a.km - b.km);
 
@@ -91,4 +90,4 @@ export default function Nearby() {
       ))}
     </Container>
   );
-}
+}

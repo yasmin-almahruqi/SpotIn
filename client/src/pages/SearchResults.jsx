@@ -19,7 +19,7 @@ export default function SearchResults() {
   // The search text is compared with the venue name and area, without caring about capital letters.
   const text = q.toLowerCase();
   const results = venues.filter(
-    (v) => v.available && (v.name.toLowerCase().includes(text) || v.area.toLowerCase().includes(text))
+    (v) => v.name.toLowerCase().includes(text) || v.area.toLowerCase().includes(text)
   );
 
   return (
