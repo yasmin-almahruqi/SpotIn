@@ -7,6 +7,7 @@ body { background: #f8fafc; }
 .logo:hover { color: #1d4ed8; }
 .photo { background: #e5f0ff; height: 150px; }
 .photo.big { height: 300px; border-radius: 14px; }
+img.photo { width: 100%; object-fit: cover; display: block; }
 .stars { color: #f59e0b; letter-spacing: 1px; }
 .page-box { min-height: calc(100vh - 80px); }
 .auth-box { max-width: 420px; }

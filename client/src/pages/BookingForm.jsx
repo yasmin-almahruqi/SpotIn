@@ -135,7 +135,7 @@ export default function BookingForm() {
           <Col md="4">
             <Card>
               <CardBody className="d-flex flex-column gap-3">
-                <div className="photo rounded" />
+                {venue.image ? <img className="photo rounded" src={venue.image} alt={venue.name} /> : <div className="photo rounded" />}
                 <h2 className="h5 mb-0">{venue.name}</h2>
                 <div>
                   <div className="d-flex justify-content-between small"><span>Price per hour</span><span>OMR {venue.pricePerHour}</span></div>

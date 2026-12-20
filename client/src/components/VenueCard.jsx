@@ -6,7 +6,7 @@ import { FaStar } from 'react-icons/fa';
 export default function VenueCard({ venue }) {
   return (
     <Card className="h-100 overflow-hidden">
-      <div className="photo" />
+      {venue.image ? <img className="photo" src={venue.image} alt={venue.name} /> : <div className="photo" />}
       <CardBody className="d-flex flex-column gap-1">
         <CardTitle tag="h5" className="mb-0">{venue.name}</CardTitle>
         <CardText className="text-muted small mb-1">{venue.area} · {venue.maxGuests} guests</CardText>

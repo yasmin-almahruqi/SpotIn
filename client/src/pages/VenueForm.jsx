@@ -35,6 +35,7 @@ export default function VenueForm() {
       lng: editing ? String(editing.lng) : '',
       facilities: editing ? editing.facilities : [],
       available: editing ? editing.available : true,
+      image: editing ? editing.image || '' : '',
     },
     validationSchema: venueSchema,
     onSubmit: (v) => {
@@ -50,6 +51,7 @@ export default function VenueForm() {
         lng: Number(v.lng),
         facilities: v.facilities,
         available: v.available,
+        image: v.image.trim(),
       };
       const action = editing ? editVenue({ id: editing._id, data }) : addVenue(data);
       dispatch(action).then((res) => {
@@ -104,6 +106,7 @@ export default function VenueForm() {
               <Input id="available" type="checkbox" checked={formik.values.available} onChange={() => formik.setFieldValue('available', !formik.values.available)} />
               <Label check for="available">Available for booking</Label>
             </FormGroup>
+            <TextField formik={formik} name="image" label="Photo link" placeholder="https://images.unsplash.com/..." />
             <div className="d-flex gap-2">
               <Button color="primary" type="submit">Save Venue</Button>
               <Link to="/admin" className="btn btn-light">Cancel</Link>
